@@ -153,3 +153,12 @@ Abre [http://localhost:3000/](http://localhost:3000) — deberías ver la pantal
 ```
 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
 ```
+## Como crear controlador de pagina 
+```
+rails g controller pages home about 
+```
+## Como crear controlador stimulus para paginas 
+```
+bin/rails generate stimulus sidebar
+
+```
