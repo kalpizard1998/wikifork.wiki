@@ -162,3 +162,8 @@ rails g controller pages home about
 bin/rails generate stimulus sidebar
 
 ```
+## Good stuff
+
+```
+https://tailwindflex.com/@ayyam/reader-ai-your-ai-powered-knowledge-thinking-system
+```
