@@ -149,3 +149,7 @@ Abre [http://localhost:3000/](http://localhost:3000) — deberías ver la pantal
 
 > Usa `bin/dev` en lugar de `rails server` porque tu proyecto usa Tailwind,
 > y `bin/dev` levanta Rails y el watcher de CSS al mismo tiempo.
+
+```
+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
+```
