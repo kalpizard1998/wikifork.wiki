@@ -16,6 +16,11 @@ Entra al directorio:
 cd wikifork
 ```
 
+
+
+
+
+
 > Rails inicializa git automáticamente al crear el proyecto.
 
 ---
@@ -167,3 +172,72 @@ bin/rails generate stimulus sidebar
 ```
 https://tailwindflex.com/@ayyam/reader-ai-your-ai-powered-knowledge-thinking-system
 ```
+```
+<%= link_to "home", root_path %>
+<%= link_to "about", about_path %>
+
+```
+## NEW Rails 8 Authentication Generator
+```
+bin/rails generate authentication
+```
+Crea muchas cosas entre ellas los modelos usuarios
+```
+bin/rails generate authentication
+```
+Correr migraciones 
+correr el server 
+```
+bin/dev
+```
+```
+
+class PagesController < ApplicationController
+  allow_unauthenticated_access(only: :home)
+  def home
+
+  end
+
+  def about
+  end
+end
+```
+
+Crear un usuario desde la consola 
+```
+rails c
+```
+
+```
+User.create email_address: "test@gmail.com", password: "123"
+```
+```
+bin/dev
+```
+```
+<% if authenticated %>
+<%= Current.session %>
+<%= Current.user.email_address %>
+<% end %>
+```
+
+## Si se quiere saber si esta logueado 
+```
+before_action :resume_session, only: :home
+```
+```
+<li>
+<% if Current.session %>
+  <p>Estás logueado ✅</p>
+<% else %>
+  <p>No has iniciado sesión ❌</p>
+<% end %>
+</li>
+```
+## Flash messages 
+```
+
+```
+
+
+
