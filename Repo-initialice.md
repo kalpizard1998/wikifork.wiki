@@ -235,9 +235,39 @@ before_action :resume_session, only: :home
 </li>
 ```
 ## Flash messages 
+Agregar alert en authentication 
+```
+    def request_authentication
+      session[:return_to_after_authenticating] = request.url
+      redirect_to new_session_path, alert: "Sign in to continue"
+    end
 ```
 
+Agregar notice en sessions_controller 
 ```
-
-
-
+    def request_authentication
+      session[:return_to_after_authenticating] = request.url
+      redirect_to new_session_path, alert: "Sign in to continue"
+    end
+```
+```
+  def create
+    if user = User.authenticate_by(params.permit(:email_address, :password))
+      start_new_session_for user
+      redirect_to after_authentication_url, notice: "Signed in."
+    else
+      redirect_to new_session_path, alert: "Try another email address or password."
+    end
+  end
+```
+En la vista de application
+```
+  <body>
+    <main class="">
+      <%= render "shared/navbar" %>
+      <%= notice %>
+       <%= alert %>
+      <%= yield %>
+    </main>
+  </body>
+```
