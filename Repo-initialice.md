@@ -271,3 +271,175 @@ En la vista de application
     </main>
   </body>
 ```
+## adding Rails authentication Register
+
+Creando el registration controller 
+Crea un controlador llamado registrations_controller.rb
+Y hacer los cambios pertinentes como User.new en el metodo def
+Y agregar otro before action, agregarlo tambien en session controller
+```
+before_action :resume_session, only: [ new ]
+```
+```
+class RegistrationsController < ApplicationController
+  allow_unauthenticated_access only: %i[ new create ]
+ before_action :resume_session, only: [ new ]
+  rate_limit to: 10, within: 3.minutes, only: :create, with: -> { redirect_to new_session_path, alert: "Try again later." }
+
+  def new
+    redirect_to_ root_path if authenticated?
+  end
+
+  def create
+    user = User.new(params.permit(:email_address, :password))
+    if user.save 
+      start_new_session_for user
+      redirect_to after_authentication_url, notice: "Signed in."
+    else
+      redirect_to new_session_path, alert: "Try another email address or password."
+    end
+  end
+
+def destroy
+  terminate_session
+  redirect_to new_session_path, status: :see_other
+end
+end
+
+```
+  resource :session, only: [:new, :create, :destroy ]
+  resource :registration, only: [:new, :create ]
+```
+
+Crear la vista para probar su funcionamiento 
+/home/kevin/Desktop/wikifork/app/views/registrations/new.html.erb
+
+```
+<div class="mx-auto md:w-2/3 w-full">
+  <% if alert = flash[:alert] %>
+    <p class="py-2 px-3 bg-red-50 mb-5 text-red-500 font-medium rounded-lg inline-block" id="alert"><%= alert %></p>
+  <% end %>
+
+  <% if notice = flash[:notice] %>
+    <p class="py-2 px-3 bg-green-50 mb-5 text-green-500 font-medium rounded-lg inline-block" id="notice"><%= notice %></p>
+  <% end %>
+
+  <h1 class="font-bold text-4xl">Sign in</h1>
+
+  <%= form_with url: registration_url, class: "contents" do |form| %>
+    <div class="my-5">
+      <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username", placeholder: "Enter your email address", value: params[:email_address], class: "block shadow-sm rounded-md border border-gray-400 focus:outline-blue-600 px-3 py-2 mt-2 w-full" %>
+    </div>
+
+    <div class="my-5">
+      <%= form.password_field :password, required: true, autocomplete: "current-password", placeholder: "Enter your password", maxlength: 72, class: "block shadow-sm rounded-md border border-gray-400 focus:outline-blue-600 px-3 py-2 mt-2 w-full" %>
+    </div>
+
+    <div class="col-span-6 sm:flex sm:items-center sm:gap-4">
+      <div class="inline">
+        <%= form.submit "Sign up", class: "w-full sm:w-auto text-center rounded-md px-3.5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white inline-block font-medium cursor-pointer" %>
+      </div>
+
+      <div class="mt-4 text-sm text-gray-500 sm:mt-0">
+        <%= link_to "Forgot password?", new_password_path, class: "text-gray-700 underline hover:no-underline" %>
+      </div>
+    </div>
+  <% end %>
+</div>
+
+
+```
+Agregar links de sign in y sign up en el navbar 
+
+```
+  <li><%= link_to "Sign in", new_session_path, class: "hover:text-black transition" %></li>
+    <li><%= link_to "about", new_registration_path, class: "hover:text-black transition" %></li>
+
+```
+
+Agregar la logica que mostrara u ocultara sign in y sign up dependiendo del estod de autenticacion 
+
+```
+    <li>
+      <% if authenticated? %>
+        <%= Current.user.email_address %>
+        
+    <%= button_to "Sign out",
+      session_path,
+      method: :delete,
+      class: "text-white bg-red-600 border border-transparent hover:bg-red-700 focus:ring-4 focus:ring-red-300 shadow-sm font-medium leading-5 rounded px-4 py-2.5 focus:outline-none"
+    %>
+      <% else %>
+          <li><%= link_to "Sign in", new_session_path, class: "hover:text-black transition" %></li>
+    <li><%= link_to "sign up", new_registration_path, class: "hover:text-black transition" %></li>
+
+      <% end %>
+    </li>
+
+```
+
+## Validaciones de seguridad 
+
+en el modelo usuario 
+```
+validates :email_address, uniqueness: true, presence: true
+
+```
+Manejar los las alertas y mensajes 
+
+Moverlas al layout
+```
+  <% if alert = flash[:alert] %>
+    <p class="py-2 px-3 bg-red-50 mb-5 text-red-500 font-medium rounded-lg inline-block" id="alert"><%= alert %></p>
+  <% end %>
+
+  <% if notice = flash[:notice] %>
+    <p class="py-2 px-3 bg-green-50 mb-5 text-green-500 font-medium rounded-lg inline-block" id="notice"><%= notice %></p>
+  <% end %>
+
+
+
+
+
+
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
