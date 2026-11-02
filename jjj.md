@@ -1,4 +1,4 @@
-# Welcome to Ruby [SLIDES]
+# Welcome to Ruby
 
 Hi there and welcome to Learn to Code with Ruby.
 
@@ -172,8 +172,7 @@ I really think this is a wonderful entry point and I look forward to having an i
 
 So with that, I will see you in the next lesson and best of luck.
 
-# Object-Oriented Programming [SLIDES]
-
+# Object-Oriented Programming 
 
 
 In this lesson, I want to introduce you to the topic of **object-oriented programming**.
