@@ -310,7 +310,7 @@ That's all there is to cover in this lesson.
 
 So I will see you in the next one.
 
-#4. macOS - Access and Work with the Terminal
+# 4. macOS - Access and Work with the Terminal
 Welcome to a series of videos dedicated to installing Ruby on a mac OS computer.
 
 So if you are a Windows user, you can feel free to skip this batch of videos.
